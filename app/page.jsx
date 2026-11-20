@@ -85,7 +85,7 @@ export default async function Home() {
   return (
     <>
       <Hero
-        image="/images/sky-jbr2.jpg"
+        image="/images/dubai-skyline-hero.jpg"
         eyebrow="First Key International · Dubai"
         title="Real estate brokers in Dubai who deliver"
         sub="We help you buy, sell, and lease ready and off-plan property across Dubai and the wider UAE — simplifying every step, from your first viewing to the final handover. From our Business Bay office, a dedicated broker guides you through projects from 50+ leading developers, with honest advice and real figures at every stage."

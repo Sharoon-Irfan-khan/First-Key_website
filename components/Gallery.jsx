@@ -69,7 +69,8 @@ export function AwardsShowcase({ awards }) {
                 onClick={() => setOpen(i)}
                 aria-label={`View ${a.title}${a.meta ? `, ${a.meta}` : ""}`}
               >
-                <Image src={a.src} alt={a.alt} fill sizes="(max-width: 620px) 80vw, 460px" loading="lazy" />
+                {/* unoptimized: Vercel's image optimizer returns 402 for some award sizes (quota), so these serve the original files directly. */}
+                <Image src={a.src} alt={a.alt} fill sizes="(max-width: 620px) 80vw, 460px" loading="lazy" unoptimized />
                 <span className="award__zoom"><Expand /></span>
               </button>
               <div className="award__text">

@@ -99,6 +99,7 @@ export default function Lightbox({ items, index, onIndex, onClose, label }) {
             sizes="(max-width: 900px) 100vw, 80vw"
             quality={85}
             priority
+            unoptimized
           />
         </div>
         {(item.title || item.caption) && (
