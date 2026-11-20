@@ -26,6 +26,7 @@ export default function Hero({
           quality={75}
           priority
           fetchPriority="high"
+          unoptimized
         />
       </div>
       <div className="hero__wash" />
