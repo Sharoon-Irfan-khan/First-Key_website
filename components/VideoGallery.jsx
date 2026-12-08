@@ -26,14 +26,17 @@ const thumbs = (id, short) =>
     (f) => `https://i.ytimg.com/vi/${id}/${f}.jpg`
   );
 
-function Thumb({ id, short, alt }) {
-  const sources = thumbs(id, short);
+// `src` is the size the server confirmed exists; the list below is only a
+// safety net if that one fails in the browser.
+function Thumb({ id, src, short, alt }) {
+  const sources = [...new Set([src, ...thumbs(id, short)].filter(Boolean))];
   const [n, setN] = useState(0);
   return (
     <Image
       src={sources[n]}
       alt={alt}
       fill
+      unoptimized
       sizes={short ? "(max-width: 620px) 62vw, 260px" : "(max-width: 620px) 86vw, 460px"}
       loading="lazy"
       onError={() => setN((i) => Math.min(i + 1, sources.length - 1))}
@@ -92,7 +95,7 @@ function Rail({ label, count, items, short, onPlay }) {
                 aria-label={`Play ${short ? "Short" : "video"}: ${v.fullTitle}`}
                 title={v.fullTitle}
               >
-                <Thumb id={v.id} short={short} alt="" />
+                <Thumb id={v.id} src={v.thumb} short={short} alt="" />
                 <span className="vcard__shade" />
                 <span className="vcard__play"><Play /></span>
                 {short && <span className="vcard__tag">Shorts</span>}
